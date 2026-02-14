@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Paper Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Auth Section -->
+    <div id="authSection" class="auth-section">
+        <div class="auth-container">
+            <h1>Research Paper Manager</h1>
+            <div class="auth-tabs">
+                <button class="tab-btn active" onclick="showSignIn()">Sign In</button>
+                <button class="tab-btn" onclick="showSignUp()">Sign Up</button>
+            </div>
+            
+            <!-- Sign In Form -->
+            <form id="signInForm" class="auth-form">
+                <h2>Sign In</h2>
+                <input type="email" id="signInEmail" placeholder="Email" required>
+                <input type="password" id="signInPassword" placeholder="Password" required>
+                <button type="submit">Sign In</button>
+                <div id="signInError" class="error-message"></div>
+            </form>
+
+            <!-- Sign Up Form -->
+            <form id="signUpForm" class="auth-form" style="display: none;">
+                <h2>Sign Up</h2>
+                <input type="text" id="signUpName" placeholder="Full Name" required>
+                <input type="email" id="signUpEmail" placeholder="Email" required>
+                <input type="password" id="signUpPassword" placeholder="Password" required>
+                <button type="submit">Sign Up</button>
+                <div id="signUpError" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App Section -->
+    <div id="appSection" class="app-section" style="display: none;">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>Research Paper Library</h1>
+            <div class="header-actions">
+                <span id="userName" class="user-name"></span>
+                <button onclick="logout()" class="btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="app-nav">
+            <button class="nav-btn active" onclick="showSection('library')">Paper Library</button>
+            <button class="nav-btn" onclick="showSection('add')">Add Paper</button>
+            <button class="nav-btn" onclick="showSection('analytics')">Analytics</button>
+        </nav>
+
+        <!-- Add Paper Section -->
+        <section id="addSection" class="section" style="display: none;">
+            <div class="form-container">
+                <h2>Add Research Paper</h2>
+                <form id="addPaperForm">
+                    <div class="form-group">
+                        <label>Paper Title *</label>
+                        <input type="text" id="paperTitle" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>First Author Name *</label>
+                        <input type="text" id="firstAuthor" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Research Domain *</label>
+                        <select id="researchDomain" required>
+                            <option value="">Select Domain</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Biology">Biology</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Social Sciences">Social Sciences</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Reading Stage *</label>
+                        <select id="readingStage" required>
+                            <option value="">Select Stage</option>
+                            <option value="Abstract Read">Abstract Read</option>
+                            <option value="Introduction Done">Introduction Done</option>
+                            <option value="Methodology Done">Methodology Done</option>
+                            <option value="Results Analyzed">Results Analyzed</option>
+                            <option value="Fully Read">Fully Read</option>
+                            <option value="Notes Completed">Notes Completed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Citation Count *</label>
+                        <input type="number" id="citationCount" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Impact Score *</label>
+                        <select id="impactScore" required>
+                            <option value="">Select Impact</option>
+                            <option value="High Impact">High Impact</option>
+                            <option value="Medium Impact">Medium Impact</option>
+                            <option value="Low Impact">Low Impact</option>
+                            <option value="Unknown">Unknown</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Add Paper</button>
+                    <div id="addPaperError" class="error-message"></div>
+                    <div id="addPaperSuccess" class="success-message"></div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Library Section -->
+        <section id="librarySection" class="section">
+            <div class="library-container">
+                <h2>Paper Library</h2>
+                
+                <!-- Filters -->
+                <div class="filters-container">
+                    <div class="filter-group">
+                        <label>Reading Stage</label>
+                        <select id="filterReadingStage" multiple>
+                            <option value="Abstract Read">Abstract Read</option>
+                            <option value="Introduction Done">Introduction Done</option>
+                            <option value="Methodology Done">Methodology Done</option>
+                            <option value="Results Analyzed">Results Analyzed</option>
+                            <option value="Fully Read">Fully Read</option>
+                            <option value="Notes Completed">Notes Completed</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Research Domain</label>
+                        <select id="filterDomain" multiple>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Biology">Biology</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Social Sciences">Social Sciences</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Impact Score</label>
+                        <select id="filterImpact" multiple>
+                            <option value="High Impact">High Impact</option>
+                            <option value="Medium Impact">Medium Impact</option>
+                            <option value="Low Impact">Low Impact</option>
+                            <option value="Unknown">Unknown</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Date Added</label>
+                        <select id="filterDate">
+                            <option value="">All Time</option>
+                            <option value="This Week">This Week</option>
+                            <option value="This Month">This Month</option>
+                            <option value="Last 3 Months">Last 3 Months</option>
+                        </select>
+                    </div>
+
+                    <button onclick="applyFilters()" class="btn-primary">Apply Filters</button>
+                    <button onclick="clearFilters()" class="btn-secondary">Clear</button>
+                </div>
+
+                <!-- Papers List -->
+                <div id="papersList" class="papers-list">
+                    <!-- Papers will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics Section -->
+        <section id="analyticsSection" class="section" style="display: none;">
+            <div class="analytics-container">
+                <h2>Reading Analytics</h2>
+
+                <!-- Summary Stats -->
+                <div id="summaryStats" class="summary-stats">
+                    <!-- Stats will be loaded here -->
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <h3>Reading Progress Funnel</h3>
+                        <canvas id="funnelChart"></canvas>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3>Citations vs Impact Score</h3>
+                        <canvas id="scatterChart"></canvas>
+                    </div>
+
+                    <div class="chart-container full-width">
+                        <h3>Papers by Domain and Reading Stage</h3>
+                        <canvas id="stackedChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditModal()">&times;</span>
+            <h2>Edit Paper</h2>
+            <form id="editPaperForm">
+                <input type="hidden" id="editPaperId">
+                
+                <div class="form-group">
+                    <label>Paper Title *</label>
+                    <input type="text" id="editPaperTitle" required>
+                </div>
+
+                <div class="form-group">
+                    <label>First Author Name *</label>
+                    <input type="text" id="editFirstAuthor" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Research Domain *</label>
+                    <select id="editResearchDomain" required>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Biology">Biology</option>
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Social Sciences">Social Sciences</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Reading Stage *</label>
+                    <select id="editReadingStage" required>
+                        <option value="Abstract Read">Abstract Read</option>
+                        <option value="Introduction Done">Introduction Done</option>
+                        <option value="Methodology Done">Methodology Done</option>
+                        <option value="Results Analyzed">Results Analyzed</option>
+                        <option value="Fully Read">Fully Read</option>
+                        <option value="Notes Completed">Notes Completed</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Citation Count *</label>
+                    <input type="number" id="editCitationCount" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Impact Score *</label>
+                    <select id="editImpactScore" required>
+                        <option value="High Impact">High Impact</option>
+                        <option value="Medium Impact">Medium Impact</option>
+                        <option value="Low Impact">Low Impact</option>
+                        <option value="Unknown">Unknown</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary">Update Paper</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
