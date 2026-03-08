@@ -12,7 +12,7 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static('public'));
 
-// MongoDB Connection
+// MongoDB Connection      mongodb://localhost:27017/research-papers
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://kamranking232103_db_user:kamran232103@cluster0.0xo05p7.mongodb.net/research-papers';
 mongoose.connect(MONGODB_URI, {
   useNewUrlParser: true,
